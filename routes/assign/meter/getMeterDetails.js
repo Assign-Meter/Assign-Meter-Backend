@@ -37,6 +37,10 @@ router.get(
         typeof req.query.installationType === "string"
           ? req.query.installationType
           : null;
+      const rejectionRemarks =
+        typeof req.query.rejectionRemarks === "string"
+          ? req.query.rejectionRemarks
+          : null;
 
       const startDate = req.query.startDate;
       const endDate = req.query.endDate;
@@ -69,6 +73,7 @@ router.get(
       if (agency) filter.agency = agency;
       if (meterType) filter.meterType = meterType;
       if (installationType) filter.installationType = installationType;
+      if (rejectionRemarks) filter.remarks = rejectionRemarks;
 
       // ---------------- DATE FILTER ----------------
       if (startDate || endDate) {
