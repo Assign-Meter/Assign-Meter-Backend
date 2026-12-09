@@ -94,7 +94,7 @@ router.get(
       if (user.pkg) {
         filter.pkg = user.pkg;
       }
-
+      console.log(filter)
       // ---------------- QUERY ----------------
       const meters = await MeterDB.find(filter)
         .populate("supervisor")
