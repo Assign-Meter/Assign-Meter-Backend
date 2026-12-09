@@ -139,6 +139,7 @@ router.get("/", async (req, res) => {
       meterType,
       installationType,
       status,
+      rejectionRemarks,
     } = req.query;
 
     let filter = [
@@ -182,6 +183,14 @@ router.get("/", async (req, res) => {
       filter.push({
         installationType: {
           $regex: escapeRegex(installationType),
+          $options: "i",
+        },
+      });
+    }
+    if (rejectionRemarks) {
+      filter.push({
+        remarks: {
+          $regex: escapeRegex(rejectionRemarks),
           $options: "i",
         },
       });
